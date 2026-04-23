@@ -1,0 +1,59 @@
+import { ComboBox } from "std-widgets.slint";
+import { LineEdit } from "std-widgets.slint";
+
+export component AppWindow inherits Window {
+    width: 360px;
+    height: 640px;
+    title: "method6 slint test";
+
+    in-out property <string> input_text: "hello slint";
+    in-out property <string> selected_value: "Option A";
+
+    VerticalLayout {
+        padding: 20px;
+        spacing: 16px;
+
+        Text {
+            text: "Method 6: Slint Android Test";
+            font-size: 24px;
+        }
+
+        Text {
+            text: "Text Field";
+            font-size: 16px;
+        }
+
+        LineEdit {
+            text: root.input_text;
+            placeholder-text: "Type here";
+        }
+
+        Text {
+            text: "Pulldown Menu";
+            font-size: 16px;
+        }
+
+        ComboBox {
+            model: ["Option A", "Option B", "Option C"];
+            current-value: root.selected_value;
+            selected(value) => {
+                root.selected_value = value;
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            background: #666;
+        }
+
+        Text {
+            text: "Current text: " + root.input_text;
+            wrap: word-wrap;
+        }
+
+        Text {
+            text: "Current selection: " + root.selected_value;
+            wrap: word-wrap;
+        }
+    }
+}

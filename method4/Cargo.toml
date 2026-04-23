@@ -1,0 +1,41 @@
+[package]
+name = "method4"
+version = "0.1.0"
+edition = "2024"
+
+[package.metadata.android]
+apk_label = "Method4"
+target_sdk_version = 33
+min_sdk_version = 33
+permissions = ["android.permission.INTERNET"]
+
+[dependencies]
+#dioxus = { version = "0.7.4", features = ["mobile", "desktop", "asset"] }
+dioxus = { version = "0.7.4", features = ["mobile", "desktop"] } # doc says asset feature enables dioxus::prelude::manganis, but failed
+manganis = "0.7.4"
+tokio = { version = "1", features = ["full"] }
+bincode = "1.3"
+serde = { version = "1.0", features = ["derive"] }
+log = "0.4"
+env_logger = "0.11"
+tracing = "0.1"
+clap = { version = "4.5", features = ["derive"] }
+tao = "0.34.8"
+
+[target.'cfg(target_os = "android")'.dependencies]
+android_logger = "0.14"
+#wry = { version = "0.53.5", default-features = false } # same to Disoxus's
+#ndk = { version = "0.9" } # same to wry's
+jni = "0.21"
+shiguredo_srt = { git = "https://github.com/shiguredo/srt-rs.git", tag = "2026.1.0-canary.0" }
+
+[build]
+rustflags = ["-Z", "macro-backtrace"]
+
+[lib]
+name = "method4"
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "method4-view"
+path = "src/main.rs"

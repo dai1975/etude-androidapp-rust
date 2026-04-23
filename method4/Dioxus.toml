@@ -1,0 +1,31 @@
+# https://github.com/DioxusLabs/dioxus/blob/v0.7.4/packages/cli/schema.json
+[application]
+#android_manifest = "android/AndroidManifest.xml"
+android_main_activity = "android/MainActivity.kt"
+
+[web.app]
+title = "Method4"
+
+[web.resource]
+
+style = []
+script = []
+
+[web.resource.dev]
+script = []
+
+[bundle]
+identifier = "com.example.method4"
+
+[android]
+min_sdk = 29
+target_sdk = 34
+foreground_service_types = ["mediaProjection"]
+
+# [android.permissoins]
+# INTERNET = true
+# ACCESS_NETWORK_STATE = true
+# FOREGROUND_SERVICE = true
+# FOREGROUND_SERVICE_MEDIA_PROJECTION = true
+
+

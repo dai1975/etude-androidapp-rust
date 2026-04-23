@@ -1,0 +1,25 @@
+FROM docker.io/library/ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        bash \
+        ca-certificates \
+        coreutils \
+        ffmpeg \
+        procps \
+        srt-tools \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work
+
+COPY run-with-log-timeout.sh /usr/local/bin/run-with-log-timeout.sh
+COPY run-mounted-sender.sh /usr/local/bin/run-mounted-sender.sh
+COPY run-ffmpeg-receiver.sh /usr/local/bin/run-ffmpeg-receiver.sh
+COPY run-srt-caller.sh /usr/local/bin/run-srt-caller.sh
+
+RUN chmod +x /usr/local/bin/run-with-log-timeout.sh \
+    /usr/local/bin/run-mounted-sender.sh \
+    /usr/local/bin/run-ffmpeg-receiver.sh \
+    /usr/local/bin/run-srt-caller.sh

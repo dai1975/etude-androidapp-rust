@@ -1,0 +1,19 @@
+[package]
+name = "method5"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+makepad-widgets = { git = "https://github.com/makepad/makepad.git", branch = "dev" }
+log = "0.4.29"
+srt-mpegts = { path = "../srt-mpegts" }
+
+[target.'cfg(target_os = "android")'.dependencies]
+gl = "0.14.0"
+khronos-egl = { version = "6.0.0", features = ["dynamic"] }
+ndk = { version = "0.9.0", features = ["media", "nativewindow", "api-level-26"] }
+ndk-sys = { version = "0.6.0", features = ["media"] }
+
+[package.metadata.android]
+package_name = "dev.dai1975.method5"
+app_label = "dai1975's method5"

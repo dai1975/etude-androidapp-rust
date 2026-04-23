@@ -1,0 +1,27 @@
+[package]
+name = "method6"
+version = "0.1.0"
+edition = "2024"
+build = "build.rs"
+
+[lib]
+name = "method6"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+slint = { version = "1.15.1", features = ["backend-android-activity-06"] }
+#icu = { version = "1.5", features = ["compiled_data"] }
+icu_segmenter = { version = "1.5", features = ["compiled_data"] }
+
+[build-dependencies]
+slint-build = "1.15.1"
+
+[package.metadata.android]
+package_name = "dev.dai1975.method6"
+app_label = "dai1975's method6"
+target_sdk_version = 33
+min_sdk_version = 33
+
+[[bin]]
+name = "method6-view"
+path = "src/main.rs"
